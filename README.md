@@ -144,6 +144,15 @@ Só acrescente. Não apague nenhuma linha que já está lá.
 </details>
 
 ### No Mac
+**Assista e faça junto** (3 minutos e meio, em inglês; dá para ligar a legenda traduzida na engrenagem do YouTube):
+
+<a href="https://www.youtube.com/watch?v=7xv0xG-PPN0"><img src="https://i.ytimg.com/vi/7xv0xG-PPN0/hqdefault.jpg" width="360" alt="Vídeo: como instalar o Claude Code no Mac"></a>
+
+O vídeo é do canal [MR. TECHFOX](https://www.youtube.com/@MR.TECHFOX). Ele já mostra o conserto do `command not found`, que é o PATH. Terminou? Volte para cá, em [Deu certo?](#deu-certo)
+
+<details>
+<summary><b>Clique aqui para ver o passo a passo por escrito, com as linhas para copiar</b></summary>
+
 1. Aperte **Command + Espaço**, digite `Terminal` e aperte **Enter**.
 2. Copie a linha abaixo, cole e aperte **Enter**:
 
@@ -159,6 +168,8 @@ grep -qs "local/bin" ~/.zshrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> 
 ```
 
 5. **Feche o Terminal.** Só uma janela nova enxerga o programa.
+
+</details>
 
 ### Deu certo?
 Abra uma janela **nova** (o item 1 acima), digite isto e aperte Enter:
