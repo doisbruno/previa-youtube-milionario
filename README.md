@@ -6,7 +6,7 @@
 
 > **Esta é a página de apresentação.** O código fica num repositório privado, só para quem tem acesso, e os passos de instalação abaixo funcionam depois da liberação.<br>**Quer usar? Fale com quem te mandou este link.**
 
-> **ANTES DE TUDO: você precisa do Claude Code instalado no computador.**<br>Ele é o programa que faz os vídeos. **Não vem com o Windows nem com o Mac**, e o site e o aplicativo de conversa do Claude não substituem.<br>Precisa também de uma conta do Claude em **plano pago**: o grátis não abre o Claude Code.<br>Digitou `claude` e deu erro? É porque ele ainda não está instalado. **[Comece por aqui: instalar o Claude Code](#passo-1-instale-o-claude-code)**
+> **ANTES DE TUDO: você precisa do Claude Code instalado no computador.**<br>Ele é o programa que faz os vídeos. **Não vem com o Windows nem com o Mac**, e o site e o aplicativo de conversa do Claude não substituem.<br>Precisa também de uma conta do Claude em **plano pago**: o grátis não abre o Claude Code.<br>O modelo é obrigatório: **Opus 5.6**. A skill já abre nele.<br>Digitou `claude` e deu erro? É porque ele ainda não está instalado. **[Comece por aqui: instalar o Claude Code](#passo-1-instale-o-claude-code)**
 
 **Você pede em português. Ela pesquisa, escreve, narra, anima, edita e entrega o vídeo pronto.**
 
@@ -93,6 +93,7 @@ Doze fatos, quadro negro, multidão, música trocando a cada assunto, contador n
 | **PC com Windows 10 ou 11, ou Mac, com 16 GB de memória** | animar e renderizar. No PC, placa de vídeo ajuda bastante. No Mac, prefira chip da Apple (M1 ou mais novo) | o seu |
 | **[Claude](https://claude.com/pricing) em plano pago** | a conta que o Claude Code usa. O plano grátis não abre o Claude Code | veja o preço no site |
 | **Claude Code instalado** | o programa que faz o trabalho. Sem ele nada aqui funciona. Você instala no [passo 1](#passo-1-instale-o-claude-code) | incluído no plano pago |
+| **Modelo Opus 5.6** | obrigatório: é o modelo em que a skill foi feita e testada. A pasta já abre nele. Conferir ou trocar: `/model opus` | incluído nos planos Pro, Max, Ultra e Team. No Enterprise, a empresa precisa liberar |
 | **[ElevenLabs](https://elevenlabs.io/pricing)** | a voz. Cada fala gasta crédito da sua conta | o grátis serve para testar; para **publicar com direito comercial** e clonar a sua voz, comece no Starter |
 | **[GitHub](https://github.com/signup)** | guardar os seus vídeos prontos e deixar o PC leve | grátis |
 | **Minecraft Java** | só para o nicho Minecraft: as texturas e os sons saem do seu jogo | só se for usar |
@@ -108,6 +109,8 @@ Uma vez só, **na ordem**. Você instala o Claude Code, cria uma pasta, cola um 
 ## Passo 1. Instale o Claude Code
 **Não pule este passo.** O comando `claude` só existe depois que você instala. Já instalou antes? Vá direto para [Deu certo?](#deu-certo)
 
+**Nunca instalou nada assim?** Tudo bem: são duas linhas para copiar e colar. A primeira **instala** o Claude Code. A segunda põe ele no **PATH**, que é a lista de lugares onde o computador procura os programas. Sem isso, você digita `claude` e o computador responde que não conhece.
+
 ### No Windows
 1. Aperte a tecla **Windows**, digite `cmd` e aperte **Enter**. Abre uma janela preta. Não precisa ser como administrador.
 2. Copie a linha abaixo, cole na janela preta (botão direito cola) e aperte **Enter**:
@@ -116,8 +119,29 @@ Uma vez só, **na ordem**. Você instala o Claude Code, cria uma pasta, cola um 
 curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-3. Espere terminar. Pode levar alguns minutos.
-4. **Feche a janela preta.** A janela antiga não enxerga o programa novo.
+3. Espere terminar. Pode levar alguns minutos. Acabou quando a janela deixa você digitar de novo.
+4. **Agora o PATH.** Na mesma janela, copie esta linha inteira, cole e aperte **Enter**:
+
+```bat
+powershell -NoProfile -Command "$d=$env:USERPROFILE+'\.local\bin'; if(Test-Path ($d+'\claude.exe')){$o=[Environment]::GetEnvironmentVariable('Path','User')+''; $p=$o.Replace($env:USERPROFILE+'.local\bin',$d); if(($p -split ';') -notcontains $d){$p=($p.TrimEnd(';')+';'+$d).TrimStart(';')}; if($p -ne $o){[Environment]::SetEnvironmentVariable('Path',$p,'User')}; 'PRONTO. Feche esta janela e abra uma nova.'}else{'O Claude Code ainda nao esta instalado. Volte ao comeco do passo 1.'}"
+```
+
+5. Apareceu `PRONTO`? **Feche a janela preta.** Ela não enxerga o programa novo, só uma janela nova enxerga. Pode colar essa linha mais de uma vez: ela não repete nem apaga nada, e ainda conserta o endereço escrito errado, sem a barra (`Fulano.local\bin`).
+
+Apareceu que *ainda não está instalado*? A primeira linha não terminou ou deu erro. Volte ao item 2.
+
+<details>
+<summary><b>Prefiro pôr no PATH clicando, sem colar a linha</b></summary>
+
+1. Aperte a tecla **Windows**, digite `variáveis de ambiente` e abra **Editar as variáveis de ambiente do sistema**.
+2. Clique em **Variáveis de Ambiente...**
+3. Na parte **de cima** (variáveis do seu usuário), clique em **Path** e depois em **Editar**.
+4. Clique em **Novo** e cole: `%USERPROFILE%\.local\bin`
+5. Clique em **OK** nas três janelas, feche a janela preta e abra uma nova.
+
+Só acrescente. Não apague nenhuma linha que já está lá.
+
+</details>
 
 ### No Mac
 1. Aperte **Command + Espaço**, digite `Terminal` e aperte **Enter**.
@@ -127,7 +151,14 @@ curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del in
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-3. Espere terminar e **feche o Terminal**.
+3. Espere terminar.
+4. **Agora o PATH.** Na mesma janela, copie esta linha, cole e aperte **Enter**. Ela não mostra nada, é assim mesmo:
+
+```bash
+grep -qs "local/bin" ~/.zshrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
+
+5. **Feche o Terminal.** Só uma janela nova enxerga o programa.
 
 ### Deu certo?
 Abra uma janela **nova** (o item 1 acima), digite isto e aperte Enter:
@@ -136,14 +167,14 @@ Abra uma janela **nova** (o item 1 acima), digite isto e aperte Enter:
 claude --version
 ```
 
-- **Apareceu um número de versão?** Está instalado. Vá para o passo 2.
+- **Apareceu um número de versão?** Está instalado e no PATH. Não precisa mexer nisso nunca mais. Vá para o [passo 2](#passo-2-crie-uma-pasta-na-área-de-trabalho).
 - **Apareceu erro?** Ache o seu na tabela:
 
 | O que apareceu | O que é | O que fazer |
 |---|---|---|
 | `'claude' não é reconhecido como um comando interno` ou `command not found: claude` | não está instalado, ou a janela é antiga | refaça a instalação, **feche todas as janelas** e abra uma nova |
-| o mesmo erro, já com janela nova | instalou, mas o computador não acha | abra pelo endereço completo: `"%USERPROFILE%\.local\bin\claude.exe"` no Windows ou `~/.local/bin/claude` no Mac. Abriu? Peça a ele: *"arruma o PATH para o comando claude funcionar"* |
-| `O token '&&' não é um separador de instruções válido` | você abriu o PowerShell (janela que começa com `PS`), e a linha é do `cmd` | feche e abra o `cmd`, ou cole no PowerShell: `irm https://claude.ai/install.ps1 \| iex` |
+| o mesmo erro, já com janela nova | instalou, mas ficou fora do PATH | cole de novo a linha do PATH (item 4), feche tudo e abra uma janela nova. Ainda não? Reinicie o computador |
+| `O token '&&' não é um separador de instruções válido` | você abriu o PowerShell (janela que começa com `PS`), e a linha é do `cmd` | feche e abra o `cmd`, como no item 1 |
 | `'irm' não é reconhecido` | o contrário: linha do PowerShell no `cmd` | use a linha do Windows que está acima |
 
 Outro erro? Veja a [página oficial de instalação](https://code.claude.com/docs/en/setup).
@@ -335,6 +366,8 @@ Cada canal ganha um arquivo `FICHA-<apelido>.md`: público, jeito de falar, voz,
 | *"Me dá 3 ideias para o canal X"* | só as ideias |
 | *"Faz um vídeo para cada canal"* | um de cada vez |
 
+**Não sabe pedir direito? Escreva do seu jeito.** Pedido curto, confuso ou pela metade ela completa sozinha: diz em poucas linhas o que entendeu, marca o que escolheu por você e já começa. Não era isso? É só falar.
+
 **Quanto demora?** O render de um short de curiosidade leva uns 10 minutos. Animação em 3D leva de meia hora a algumas horas, e vídeo longo pode passar a noite. O tempo muda com o seu PC.
 
 ## 2. Veja a prévia em tempo real: `/previewver`
@@ -521,6 +554,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 | `claude` não é reconhecido | o Claude Code não está instalado. Faça o [passo 1](#passo-1-instale-o-claude-code), feche a janela e abra de novo |
 | `python` ou `git` não é reconhecido | feche e abra o terminal. Continua? Peça: *"confere a instalação e resolve"* |
 | `Repository not found` | o navegador entrou com outra conta do GitHub. Entre com a que tem acesso |
+| ela diz que só trabalha no Opus 5.6 | digite `/model opus` e mande o pedido de novo. Não apareceu? Feche o Claude, digite `claude update` no terminal e abra de novo |
 | os comandos com `/` não aparecem | o Claude foi aberto em outra pasta, ou não foi reaberto depois de instalar |
 | a voz dá erro de permissão | a chave do ElevenLabs está sem **Text to Speech** ou **Voices** liberado. Edite no site do ElevenLabs |
 | acabou o crédito da voz | ela monta o resto e avisa. A voz entra quando houver crédito |
