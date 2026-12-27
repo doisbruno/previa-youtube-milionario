@@ -1,0 +1,479 @@
+<div align="center">
+
+# YouTube Milionário
+
+> **Esta é a página de apresentação.** O código fica num repositório privado, só para quem tem acesso, e os passos de instalação abaixo funcionam depois da liberação.<br>**Quer usar? Fale com quem te mandou este link.**
+
+> **Tem dúvida?** Prefira perguntar para o agente: ele vai saber responder exatamente a sua dúvida, e melhor do que um humano.<br>Se não entender a resposta, entre no canal de suporte.
+
+**Você pede em português. Ela pesquisa, escreve, narra, anima, edita e entrega o vídeo pronto.**
+
+Uma skill para o Claude Code que toca os seus canais do YouTube em três nichos. Você assiste, aprova e posta.
+
+<table>
+<tr>
+<td align="center"><b>Animação de Minecraft</b></td>
+<td align="center"><b>História no Roblox</b></td>
+<td align="center"><b>Curiosidades do mundo</b></td>
+</tr>
+<tr>
+<td align="center"><a href="https://www.youtube.com/shorts/Z3ngW15ddcs"><img src="docs/minecraft.gif" width="250" alt="Short de Minecraft: o som do Ghast é de um gato"></a></td>
+<td align="center"><a href="https://www.youtube.com/shorts/N-HScDS2-lw"><img src="docs/roblox.gif" width="250" alt="Short de Roblox: O Contador"></a></td>
+<td align="center"><a href="https://www.youtube.com/shorts/Dr3TjXmnzOU"><img src="docs/curiosidades.gif" width="250" alt="Short de curiosidades: o ponto preto no olho do louva-a-deus"></a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://www.youtube.com/shorts/Z3ngW15ddcs">▶ Assistir com som</a></td>
+<td align="center"><a href="https://www.youtube.com/shorts/N-HScDS2-lw">▶ Assistir com som</a></td>
+<td align="center"><a href="https://www.youtube.com/shorts/Dr3TjXmnzOU">▶ Assistir com som</a></td>
+</tr>
+</table>
+
+Os três foram feitos com esta skill e estão no ar. Clique e veja.
+
+**[Instalar agora](#instalar-passo-a-passo)** · **[Fazer o primeiro vídeo](#o-primeiro-vídeo)** · **[Deu errado?](#quando-não-sai-como-você-queria)**
+
+</div>
+
+---
+
+## Também faz vídeo longo
+
+<div align="center">
+<a href="https://www.youtube.com/watch?v=LuPFXZIA9vY"><img src="docs/longo.gif" width="620" alt="Vídeo longo de Minecraft, com quadro negro, multidão e endermans"></a>
+<br><b><a href="https://www.youtube.com/watch?v=LuPFXZIA9vY">▶ MEU PRIMEIRO VÍDEO!</a></b> · 3 minutos e 57 segundos · o primeiro vídeo do canal de Minecraft
+</div>
+
+Doze fatos, quadro negro, multidão, música trocando a cada assunto, contador na tela. Cada personagem, cada movimento e cada corte saíram de código. Ninguém abriu um editor de vídeo.
+
+## E a cara do canal inteiro
+
+**Foto de perfil**, uma para cada canal:
+
+<div align="center">
+<img src="docs/perfil_minecraft.jpg" width="190" alt="Foto de perfil do canal de Minecraft"> <img src="docs/perfil_roblox.jpg" width="190" alt="Foto de perfil do canal de Roblox"> <img src="docs/perfil_curiosidades.jpg" width="190" alt="Foto de perfil do canal de curiosidades">
+</div>
+
+**Banner**, já no recorte que aparece no computador e no celular:
+
+<div align="center">
+<img src="docs/banner_minecraft.jpg" width="620" alt="Banner do canal de Minecraft"><br><br>
+<img src="docs/banner_curiosidades.jpg" width="620" alt="Banner do canal de curiosidades">
+</div>
+
+**Miniatura**, sempre três, para o teste A/B do YouTube escolher a melhor:
+
+<div align="center">
+<img src="docs/miniatura_1.jpg" width="250" alt="Miniatura: verdade ou mentira"> <img src="docs/miniatura_2.jpg" width="250" alt="Miniatura: devolve"> <img src="docs/miniatura_3.jpg" width="250" alt="Miniatura: inscritos">
+</div>
+
+## O que ela faz por você
+
+| Etapa | O que acontece |
+|---|---|
+| **Ideia** | procura tema, confere a fonte do fato e **nunca repete** um vídeo que o canal já fez |
+| **Roteiro** | gancho nos 3 primeiros segundos, dúvida, virada, final que emenda no começo |
+| **Voz** | narra com a voz que você escolheu, ou com a sua clonada |
+| **Imagem** | anima em 3D (Minecraft e Roblox) ou monta com imagem real (curiosidades) |
+| **Som** | música, efeitos e volume no ponto para o YouTube |
+| **Prévia** | você assiste **antes** de renderizar e pede mudança |
+| **Entrega** | mp4 pronto, três títulos, descrição, hashtags, créditos e miniaturas |
+| **Aprendizado** | você manda os números, ela descobre onde o público saiu e corrige no próximo |
+
+---
+
+# O que você precisa
+
+| | Para quê | Custo |
+|---|---|---|
+| **PC com Windows 10 ou 11 e 16 GB de memória** | animar e renderizar. Placa de vídeo ajuda bastante | o seu |
+| **[Claude](https://claude.com/pricing) em plano pago** | é quem faz o trabalho, dentro do Claude Code. O plano grátis não abre o Claude Code | veja o preço no site |
+| **[ElevenLabs](https://elevenlabs.io/pricing)** | a voz. Cada fala gasta crédito da sua conta | o grátis serve para testar; para **publicar com direito comercial** e clonar a sua voz, comece no Starter |
+| **[GitHub](https://github.com/signup)** | guardar os seus vídeos prontos e deixar o PC leve | grátis |
+| **Minecraft Java** | só para o nicho Minecraft: as texturas e os sons saem do seu jogo | só se for usar |
+
+Python, Git, ffmpeg e Blender são grátis, e o próprio Claude instala.
+
+---
+
+# Instalar, passo a passo
+
+Uma vez só. Você cria uma pasta, cola um texto e responde o que ele perguntar.
+
+## Passo 1. Crie uma pasta na Área de Trabalho
+Clique com o botão direito na Área de Trabalho, **Novo**, **Pasta**. O nome é você quem escolhe: `Meus Vídeos`, por exemplo.
+
+## Passo 2. Abra o terminal dentro dela
+1. Abra a pasta.
+2. Clique na **barra de endereço**, lá em cima, onde aparece o caminho da pasta.
+3. Apague o que está escrito, digite `cmd` e aperte **Enter**.
+
+Abre uma janela preta, já dentro da sua pasta. É aí que tudo acontece.
+
+## Passo 3. Abra o Claude
+Digite e aperte Enter:
+
+```bat
+claude
+```
+
+**Apareceu que `claude` não é reconhecido?** Ele ainda não está instalado. Cole a linha abaixo, espere terminar, **feche a janela preta** e repita o passo 2:
+
+```bat
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Na primeira vez ele abre o navegador para você entrar na sua conta e pergunta se confia na pasta. Confirme.
+
+## Passo 4. Cole este texto e deixe ele trabalhar
+Use o botão de copiar, no canto da caixa, e cole no Claude:
+
+```text
+Instale a skill YouTube Milionário nesta pasta e me deixe pronto para fazer o primeiro vídeo. Eu não sou programador: faça você tudo o que der, explique em português simples, uma etapa por vez, e só me chame quando precisar de mim.
+
+Repositório: https://github.com/Simpsfy/youtube-milionario.git
+Se eu colar este texto de novo, continue de onde parou: confira o que já está pronto e não refaça nem apague nada.
+
+1. PC. Veja o Windows, a memória total e o espaço livre no disco. Menos de 16 GB de memória ou de 20 GB livres: me avise o que muda e siga.
+2. PROGRAMAS. Veja o que já existe: Git, Python 3.12, ffmpeg e Blender 4.5. Mostre uma lista curta do que falta, peça meu ok e instale pelo winget só o que falta: Git.Git, Python.Python.3.12, Gyan.FFmpeg e BlenderFoundation.Blender na versão 4.5.3. Blender 5 não serve; se eu tiver outra versão, não remova. Programa recém-instalado pode não ser achado neste terminal: use o caminho completo ou, se não der, me peça para fechar, abrir o Claude de novo nesta pasta e colar este texto outra vez.
+3. BAIXAR. Clone o repositório DENTRO desta pasta, sem criar outra: git clone <repositório> . (com o ponto no fim). Se a pasta tiver só a .claude criada por você, use git init, git remote add, git fetch e git checkout da main. Se tiver arquivos meus, pare e me pergunte. Se o projeto já estiver aqui, rode git pull. Se aparecer login do GitHub, me avise para entrar com a conta que tem acesso. Erro "Repository not found" é conta errada: me ajude a trocar, e não baixe de outro lugar.
+4. REGRAS. Leia o CLAUDE.md do projeto e siga o que está nele daqui em diante.
+5. BIBLIOTECAS. python -m pip install -r requirements.txt
+6. ARQUIVO DE CHAVES. Se não existir .env, copie .env.example para .env. Se existir, não mexa. Abra com o Bloco de Notas para eu colar as minhas chaves. Nunca me peça uma chave na conversa e nunca mostre o conteúdo do .env.
+7. VOZ. Me leve pela mão para criar a chave do ElevenLabs e escolher a voz, seguindo a seção "Passo 5" do README.md. Espere eu dizer que salvei.
+8. BANCO. Me ofereça criar o repositório privado e a chave do GitHub, seguindo a seção "Passo 6" do README.md e .claude/commands/banco.md. Se eu disser depois, siga em frente.
+9. CONFERIR. Rode python comum/conferir.py e resolva tudo o que aparecer como FALTA. Só exija o Minecraft se eu disser que vou usar esse nicho.
+10. DE QUALQUER PASTA. Crie a junção (Junction) ~/.claude/skills/youtube-milionario apontando para esta pasta. Se já houver algo lá, me pergunte.
+11. FIM. Diga em poucas linhas o que ficou pronto e o que faltou, e me mande fechar e abrir o Claude nesta pasta para os comandos aparecerem.
+
+Não compre nada, não assine plano e não gere voz durante a instalação.
+```
+
+Ele pede permissão antes de instalar cada coisa. Leia e aprove. O Windows também pode perguntar se deixa o programa fazer alterações.
+
+## Passo 5. A chave da voz (ElevenLabs)
+O Claude abre um arquivo chamado `.env` no Bloco de Notas. É o seu cofre: as chaves ficam **só nele**, no seu PC.
+
+1. Crie a conta em [elevenlabs.io](https://elevenlabs.io).
+2. Abra [Developers, API Keys](https://elevenlabs.io/app/developers/api-keys) e clique para criar uma chave.
+3. Dê um nome, como `youtube`, e **libere Text to Speech**. A chave nova pode vir com tudo desligado: sem isso, a voz não sai.
+4. Se quiser dormir tranquilo, ponha um **limite de créditos** na chave. Para ter ideia do gasto: um short de 36 segundos tem perto de 550 letras de fala.
+5. Copie na hora. Ela aparece **uma vez só**.
+6. Vá em **Voices**, escolha uma voz, ou clone a sua, e copie o **voice ID** no menu da voz.
+7. Cole as duas no arquivo, depois do sinal de igual, e salve com **Ctrl+S**:
+
+```ini
+ELEVENLABS_API_KEY=cole a chave aqui
+ELEVENLABS_VOICE_ID=cole o voice ID aqui
+```
+
+> **A chave é uma senha.** Não cole na conversa, não mande print, não envie o `.env` para ninguém. Vazou? Apague no site e crie outra.
+
+## Passo 6. A chave do GitHub (recomendado)
+Um short de animação gera perto de **4 GB** de quadros. Dez shorts, e o PC pede socorro. A skill resolve isso com um **banco**: um repositório privado, **na sua conta**, onde ela guarda tudo e de onde busca quando precisa aprender com um vídeo antigo.
+
+1. **Crie o repositório.** [Este link](https://github.com/new?name=youtube-milionario-banco&visibility=private) já vem preenchido. Confira se está **Private** e clique em *Create repository*.
+2. **Crie a chave.** [Este link](https://github.com/settings/personal-access-tokens/new?name=YouTube+Milionario+banco&description=Guarda+meus+videos+no+meu+repositorio&expires_in=366&contents=write) também vem quase pronto. Confira três coisas:
+   - *Resource owner*: a **sua** conta;
+   - *Repository access*: **Only select repositories**, e escolha só o `youtube-milionario-banco`;
+   - *Permissions*: **Contents** em **Read and write**. *Metadata* entra sozinha.
+3. Clique em *Generate token* e copie. Também aparece uma vez só.
+4. Cole no mesmo `.env` e salve:
+
+```ini
+GITHUB_TOKEN=cole aqui
+```
+
+Prefere deixar para depois? Digite `/banco` quando quiser e ela faz esta parte com você.
+
+## Passo 7. Feche e abra de novo
+Digite `/exit`, e depois `claude`. Agora digite `/` e confira se aparecem `/criarcanal`, `/definircanal` e `/previewver`.
+
+**Apareceu? Está instalado.** Daqui em diante é sempre igual: abrir a pasta, `cmd`, `claude`.
+
+<details>
+<summary><b>Prefiro instalar à mão</b></summary>
+
+<br>No Prompt de Comando, uma linha por vez:
+
+```bat
+winget install Git.Git
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+winget install BlenderFoundation.Blender --version 4.5.3
+```
+
+Feche, abra de novo **na sua pasta vazia** e continue:
+
+```bat
+git clone https://github.com/Simpsfy/youtube-milionario.git .
+python -m pip install -r requirements.txt
+copy .env.example .env
+notepad .env
+python comum/conferir.py
+claude
+```
+
+O `conferir.py` diz o que falta e como resolver, sem mostrar nenhuma chave e sem gastar crédito.
+
+</details>
+
+---
+
+# O seu canal
+
+A skill vem vazia. Antes do primeiro vídeo, escolha um caminho.
+
+**Já tenho canal:** mande nome, bio e link. Ela lê a página pública, vê o que já funcionou e pergunta só o que falta.
+
+```text
+/definircanal Bicho Doido, "os bichos mais estranhos do planeta", youtube.com/@bichodoido
+```
+
+**Ainda não tenho:**
+
+```text
+/criarcanal curiosidades
+```
+
+Ela pesquisa o nicho, inventa nomes e **confere um por um no YouTube** para não sugerir nome que já existe, escreve a bio, cria o personagem com você, faz a foto de perfil e o banner e mostra onde clicar. Quem cria a conta é você.
+
+### O protagonista é obrigatório
+É o personagem que aparece em **todos** os vídeos, na miniatura e na foto. É ele que faz a pessoa reconhecer o canal no meio do feed.
+
+| Nicho | O que você define |
+|---|---|
+| Minecraft | o nick, e a skill baixa a skin. Ou mande o arquivo da skin |
+| Roblox | pele, cabelo, camisa e calça do catálogo |
+| Curiosidades | as cores de um apresentador humano em 3D, que fala, gesticula e muda de cara |
+
+### A ficha manda em tudo
+Cada canal ganha um arquivo `FICHA-<apelido>.md`: público, jeito de falar, voz, o que pedir no final, o que nunca fazer. Leia e mude à vontade. **Ficha boa é menos correção depois.** Pode ter quantos canais quiser.
+
+---
+
+# O primeiro vídeo
+
+## 1. Peça
+| Você escreve | O que acontece |
+|---|---|
+| `/video-curiosidades`, `/video-roblox` ou `/video-minecraft` | ela escolhe o tema e faz o vídeo inteiro |
+| *"Faz um short sobre polvo para o canal X"* | o tema é seu |
+| *"Me dá 3 ideias para o canal X"* | só as ideias |
+| *"Faz um vídeo para cada canal"* | um de cada vez |
+
+**Quanto demora?** O render de um short de curiosidade leva uns 10 minutos. Animação em 3D leva de meia hora a algumas horas, e vídeo longo pode passar a noite. O tempo muda com o seu PC.
+
+## 2. Veja a prévia em tempo real: `/previewver`
+
+```text
+/previewver
+```
+
+Mostra uma lista numerada de tudo que está sendo feito, em todos os canais:
+
+```text
+1. O polvo tem três corações [Mundo Estranho]
+2. A vila que sumiu do mapa [Bloco a Bloco]
+3. Nunca abra a porta 7 [Noite no Roblox] (ainda sem prévia: gravando a voz)
+```
+
+**Responda só com o número**, `1`, e a prévia abre. Já sabe qual quer? Mande direto: `/previewver 2`. O nome também serve.
+
+Você assiste **antes do render**. Em Minecraft e Roblox é uma janela do Blender, em 3D, com voz, música e efeitos:
+
+- **ESPAÇO** toca e para.
+- **Arraste a linha do tempo** para pular para qualquer segundo.
+- Pediu uma correção? **O trecho corrigido entra sozinho** na janela.
+
+Em curiosidades, abre o vídeo de prévia no seu player.
+
+Ela abre **uma prévia por vez**, para não travar o PC. Se o vídeo ainda não tem o que mostrar, ela diz em que etapa ele está.
+
+## 3. Peça a mudança
+Diga **o segundo** e **o que está errado**. É a diferença entre acertar de primeira e ficar indo e voltando:
+
+| Assim ela adivinha | Assim ela acerta |
+|---|---|
+| "não gostei" | "no 0:12 a mão entrou na cabeça dele" |
+| "melhora a música" | "a música está alta a partir do 0:20, abafa a voz" |
+| "tá estranho" | "no 0:07 ele fala do gato, mas olha para o outro lado" |
+
+Ficou bom? Diga *"pode finalizar"*. Quer tudo direto, sem parar para aprovar? Diga *"faz direto"* no pedido.
+
+## 4. Durma e acorde com os vídeos prontos: `/pendente`
+Peça antes de dormir, por exemplo:
+
+```text
+Faz 3 shorts para cada canal meu. Vou dormir, não me pergunta nada. Quero assistir de manhã.
+```
+
+Ela escolhe os temas, grava, renderiza um por vez, revisa e deixa cada vídeo pronto em:
+
+```text
+canais/pendente/<canal>/1 nome do vídeo/
+```
+
+De manhã, abra o Claude na mesma pasta e digite `/pendente`. **Ela lembra de tudo, mesmo que você tenha fechado a janela ou reiniciado o PC.** Assista e responda:
+
+| Você diz | O que acontece |
+|---|---|
+| *"aprova o 1 e o 3"* | short vai para `canais/<canal>/shorts/aprovados/`, vídeo longo vai para `canais/<canal>/vídeo-longo/aprovados/`, prontos para postar |
+| *"no 2, aos 0:12, a mão entrou na cabeça"* | o vídeo volta para a produção, e ela refaz só aquele trecho |
+
+Antes de deitar: PC na tomada, suspensão automática desligada (**Configurações, Sistema, Energia**), jogo e navegador fechados. O Claude também precisa ficar **sem pedir permissão a cada passo**: aperte `Shift+Tab` até aparecer o modo automático.
+
+
+## 5. Pegue os arquivos e poste
+Ela diz a pasta certa no fim. Lá dentro:
+
+| Arquivo | O que é |
+|---|---|
+| `<nome do vídeo>.mp4` | o vídeo final, pronto para subir |
+| `TITULO_E_DESCRICAO.txt` | três títulos, descrição com fontes e créditos, hashtags e o comentário para fixar |
+| `miniatura/` | as três miniaturas, em **vídeo longo** |
+
+Você posta à mão, no [YouTube Studio](https://studio.youtube.com):
+1. **Criar, Enviar vídeos**, e escolha o mp4.
+2. Cole o título 1 e a descrição **inteira**. Os créditos são a condição para usar as músicas e as imagens de graça.
+3. Vídeo longo: suba a miniatura 1. Em **Teste A/B**, suba as três.
+4. Responda se o conteúdo é feito para crianças e se tem conteúdo alterado ou gerado por computador. Leia as explicações do YouTube e responda conforme o seu vídeo.
+5. Publique e fixe o comentário sugerido.
+
+Quando você aprova um vídeo longo, as miniaturas vão para a pasta `THUMBNAILS`, dentro de `canais/<canal>/vídeo-longo/aprovados/<vídeo>/`. O nome de cada arquivo mostra se ela está em uso, a taxa de cliques e o estilo. Diga "usei a 2", depois "a 2 está com 4,1% de cliques" e, se quiser testar, "faz uma em outro estilo". Short não leva miniatura.
+
+## 6. Mande os números
+Uns sete dias depois, abra as estatísticas do vídeo no Studio:
+
+```text
+/numeros canal X: o vídeo do polvo teve 12.400 views, 71% de retenção e cai no segundo 9
+```
+
+Print do gráfico de retenção e arquivo CSV também servem. Ela acha o que estava na tela no segundo da queda, escreve a lição e usa no próximo. **É aqui que o canal melhora.** Quem pula esta parte faz sempre o primeiro vídeo.
+
+---
+
+# Quando não sai como você queria
+
+Vai acontecer. É animação feita por código: às vezes sai redondo de primeira, às vezes precisa de duas ou três conversas. **Conte com isso.** Os nossos vídeos também passam por correção: mão dentro do rosto, personagem falando com o gato e olhando para o lado, palavra com som errado. Foi apontado, foi corrigido, e parte virou conferência automática para não voltar.
+
+| O que você vê | O que dizer |
+|---|---|
+| A mão ou a espada entrou no corpo | *"no 0:12 a mão entra na cabeça. Abre o braço e tira a prova desse segundo"* |
+| Ele aponta ou olha para o lado errado | *"no 0:07 ele fala do gato. Vira o corpo e a cabeça para o gato"* |
+| Algo aparece cortado na borda | *"no 0:03 a mesa está cortada na esquerda. Afasta a câmera"* |
+| A legenda tapa alguma coisa | *"no 0:15 a legenda está em cima do rosto. Muda o enquadramento"* |
+| A palavra saiu com o som errado | *"no 0:09 ele fala 'ólho'. É 'ôlho'. Refaz só essa palavra"*. Escrever com acento na fala costuma resolver. Gasta pouco crédito |
+| A voz está sem graça | *"essa frase é uma piada, quero mais animada"*. Regravar gasta crédito, então junte os pedidos |
+| A imagem não tem a ver com a frase | *"no 0:21 ele fala de abelha e aparece uma flor. Troca"* |
+| A música cobre a fala | *"baixa a música do 0:20 até o fim"* |
+| O final corta seco | *"o final tem que emendar no começo. Confere o loop"* |
+| Ficou correto, mas sem sal | *"está parado. O que dá para acontecer na cena em vez de só ser falado?"* |
+| O mesmo erro voltou | *"anota isso nas lições do canal para não repetir"* |
+
+**Três hábitos que resolvem quase tudo:**
+1. **Corrija na prévia, não no vídeo final.** Na prévia, arrumar custa minutos. Depois do render, custa o render de novo.
+2. **Mande tudo de uma vez.** Assista inteiro, anote os segundos e envie a lista.
+3. **Mostre uma referência.** Um link de um vídeo que você gosta vale mais que um parágrafo.
+
+E saiba a hora de parar. Um detalhe que só você vê, pausando no meio, não segura vídeo nenhum. Poste e aprenda com os números.
+
+---
+
+# O seu PC não trava
+
+Antes de cada render, a skill consulta duas coisas:
+
+**1. A ficha do seu PC.** No primeiro render ela olha o processador, a placa de vídeo e a memória, dá uma nota e guarda em `FICHA-PC.md`. Trocou uma peça? A ficha se refaz sozinha.
+
+| Nota | Exemplo | No máximo |
+|---|---|---|
+| **fraco** | menos de 16 GB de memória, menos de 8 fios ou placa de vídeo com menos de 4 GB | um processo, um vídeo por vez |
+| **bom** | 16 GB, 12 fios, placa de 8 GB | dois processos, até dois vídeos juntos |
+| **forte** | 32 GB, 16 fios, placa de 8 GB ou mais | três processos, até dois vídeos juntos |
+
+**2. A memória livre naquele momento**, medida toda vez:
+
+| Memória livre | O que ela faz |
+|---|---|
+| Sobrando | usa o que a ficha permite, em prioridade baixa: você continua usando o PC |
+| Curta | um processo, prioridade mínima |
+| No limite | **não começa**, e diz o que fechar |
+
+Vários vídeos pedidos de uma vez? Eles entram numa fila. **O segundo só renderiza junto com o primeiro se a ficha deixar e a memória estiver sobrando.** Senão, espera a vez.
+
+Quer ver como está agora? `python comum/pc.py`. Quer o PC mais livre? Troque `processos` para 1 na `FICHA-PC.md`. O render caiu, faltou luz, você fechou sem querer? Peça para continuar: ela segue do quadro em que parou.
+
+Com o **banco** ligado ([passo 6](#passo-6-a-chave-do-github-recomendado)), os quadros de cada vídeo sobem para o seu GitHub, já juntos num arquivo perto de 80 vezes menor. No PC ficam o vídeo final, os textos e uma folha com o vídeo inteiro em miniatura, que ela consulta para aprender.
+
+- Quer que ela libere espaço sozinha? Troque para `GITHUB_LIMPAR=sim` no `.env`. Ela só apaga o que **conferiu** que está guardado.
+- Trocou de PC? Instale, cole a chave e rode `python comum/banco.py restaurar`: fichas, lições, temas e roteiros voltam.
+- O GitHub não é cofre. Tenha uma segunda cópia dos vídeos finais num HD externo ou na nuvem.
+
+---
+
+# Plugins que nós usamos
+
+Não são obrigatórios e são de outros autores, mas estão ligados aqui no nosso dia a dia. Cole no Claude, uma linha por vez:
+
+| Plugin | O que muda | Como instalar |
+|---|---|---|
+| [**caveman**](https://github.com/JuliusBrussee/caveman) | o Claude responde curto, sem enrolação. Menos texto, plano rende mais | `/plugin marketplace add JuliusBrussee/caveman`<br>`/plugin install caveman@caveman` |
+| [**ponytail**](https://github.com/DietrichGebert/ponytail) | ele procura a solução mais simples antes de sair escrevendo código | `/plugin marketplace add DietrichGebert/ponytail`<br>`/plugin install ponytail@ponytail` |
+
+Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
+
+---
+
+# Consulta rápida
+
+## Comandos
+| Comando | Para quê |
+|---|---|
+| `/comandos` | ver todos os comandos e o que cada um faz |
+| `/criarcanal` | criar um canal do zero |
+| `/definircanal` | cadastrar um canal que já existe |
+| `/video-minecraft` · `/video-roblox` · `/video-curiosidades` | fazer o vídeo completo |
+| `/previewver` | listar os vídeos sendo feitos e ver a prévia. `/previewver 2` abre o segundo |
+| `/pendente` | ver os vídeos prontos para aprovar e o que ainda está sendo feito |
+| `/miniatura-minecraft` · `/miniatura-roblox` · `/miniatura-curiosidades` | fazer as três miniaturas |
+| `/numeros` | mandar as estatísticas |
+| `/banco` | guardar os vídeos no seu GitHub e liberar o PC |
+
+## Problemas na instalação e no uso
+| Sinal | O que fazer |
+|---|---|
+| `claude` não é reconhecido | instale pelo [passo 3](#passo-3-abra-o-claude), feche a janela e abra de novo |
+| `python` ou `git` não é reconhecido | feche e abra o terminal. Continua? Peça: *"confere a instalação e resolve"* |
+| `Repository not found` | o navegador entrou com outra conta do GitHub. Entre com a que tem acesso |
+| os comandos com `/` não aparecem | o Claude foi aberto em outra pasta, ou não foi reaberto depois de instalar |
+| a voz dá erro de permissão | a chave do ElevenLabs está sem **Text to Speech** liberado |
+| acabou o crédito da voz | ela monta o resto e avisa. A voz entra quando houver crédito |
+| a prévia não abre | falta memória, ou já há uma aberta. Ela diz qual dos dois |
+| o YouTube bloqueou um download | ela passa sozinha para o Wikimedia Commons e o Internet Archive |
+| erro 401 no banco | a chave do GitHub venceu. Refaça o [passo 6](#passo-6-a-chave-do-github-recomendado) |
+| outra coisa | `python comum/conferir.py`, ou cole o erro no Claude e peça para resolver |
+
+## Segurança
+- Chaves só no `.env`, que nunca sobe para o GitHub.
+- Fichas e vídeos ficam no seu PC, e no **seu** repositório privado se você ligar o banco.
+- A chave do GitHub do passo 6 só abre o repositório do banco. Vazou? [Apague aqui](https://github.com/settings/personal-access-tokens) e crie outra.
+- Use a sua voz, uma da biblioteca do serviço ou a de quem autorizou.
+
+## Direitos
+- As músicas (Kevin MacLeod) e os efeitos de `sons/livres` são de uso livre, alguns com crédito obrigatório. O crédito já sai na descrição.
+- Este repositório não traz textura, som nem roupa de Minecraft ou Roblox: eles vêm do seu jogo ou do site oficial, para o seu PC. O projeto não é ligado à Mojang, à Microsoft, à Roblox, à Anthropic nem ao YouTube.
+- Os exemplos servem para estudar. Não republique as histórias nem os personagens deles: faça os seus.
+- Nenhuma ferramenta garante views nem monetização. Esta entrega um vídeo bem feito e aprende com os seus números. O resto é constância.
+
+## Atualizar
+Dentro da pasta, peça ao Claude *"atualiza a skill"*, ou rode `git pull`. Seus canais, chaves e vídeos continuam no seu PC. Quem já usava a versão antiga: no primeiro comando, os vídeos são separados sozinhos em `shorts` e `vídeo-longo`. Se aparecer *"feche o que está aberto"*, feche a pasta ou o vídeo e peça de novo.
+
+---
+
+<div align="center">
+
+**A pasta está criada, o texto está copiado. Falta o primeiro vídeo.**
+
+**[Voltar para a instalação](#instalar-passo-a-passo)**
+
+</div>
