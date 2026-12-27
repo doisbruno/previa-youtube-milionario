@@ -466,7 +466,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 ## Melhore a skill com a gente
 Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude manda sozinho para o projeto: a sua melhoria vira um pull request com o seu usuário do GitHub, e ele avisa com o link. **Aprovada, chega para todos os alunos na próxima atualização.**
 
-- **Ao comprar, você concorda com esse envio.** Vão só os arquivos da melhoria, e quem tem acesso à skill consegue ver.
+- Vão só os arquivos da melhoria, e quem tem acesso à skill consegue ver.
 - Ficha, canal, vídeo, voz e chave nunca vão: o envio é barrado se algo assim aparecer.
 - Não quer que algo vá? Avise o Claude antes. Já foi? Peça para ele fechar o envio.
 - Quer mandar por conta própria? `/contribuir`.
