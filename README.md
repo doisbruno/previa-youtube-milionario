@@ -2,13 +2,15 @@
 
 # YouTube Milionário
 
+> **Tem dúvida?** Prefira perguntar para o agente: ele vai saber responder exatamente a sua dúvida, e melhor do que um humano.<br>Se não entender a resposta, entre no canal de suporte.
+
 > **Esta é a página de apresentação.** O código fica num repositório privado, só para quem tem acesso, e os passos de instalação abaixo funcionam depois da liberação.<br>**Quer usar? Fale com quem te mandou este link.**
 
-> **Tem dúvida?** Prefira perguntar para o agente: ele vai saber responder exatamente a sua dúvida, e melhor do que um humano.<br>Se não entender a resposta, entre no canal de suporte.
+> **ANTES DE TUDO: você precisa do Claude Code instalado no computador.**<br>Ele é o programa que faz os vídeos. **Não vem com o Windows nem com o Mac**, e o site e o aplicativo de conversa do Claude não substituem.<br>Precisa também de uma conta do Claude em **plano pago**: o grátis não abre o Claude Code.<br>Digitou `claude` e deu erro? É porque ele ainda não está instalado. **[Comece por aqui: instalar o Claude Code](#passo-1-instale-o-claude-code)**
 
 **Você pede em português. Ela pesquisa, escreve, narra, anima, edita e entrega o vídeo pronto.**
 
-Uma skill para o Claude Code que toca os seus canais do YouTube em três nichos. Você assiste, aprova e posta.
+Uma skill para o Claude Code que toca os seus canais do YouTube em quatro nichos: animação de Minecraft, história no Roblox, curiosidades do mundo e batuque, o jogo de ritmo em que quem assiste bate o pé na música. Você assiste, aprova e posta.
 
 <table>
 <tr>
@@ -29,6 +31,9 @@ Uma skill para o Claude Code que toca os seus canais do YouTube em três nichos.
 </table>
 
 Os três foram feitos com esta skill e estão no ar. Clique e veja.
+
+<img src="docs/batuque.gif" width="250" alt="Nicho batuque: a pista com bolas de futebol, os tênis e o Rio ao fundo"><br>
+<b>Novo: batuque.</b> Um jogo de ritmo que se joga com o pé. Você manda a música, ela acha as batidas e monta a pista.
 
 **[Instalar agora](#instalar-passo-a-passo)** · **[Fazer o primeiro vídeo](#o-primeiro-vídeo)** · **[Deu errado?](#quando-não-sai-como-você-queria)**
 
@@ -85,46 +90,93 @@ Doze fatos, quadro negro, multidão, música trocando a cada assunto, contador n
 
 | | Para quê | Custo |
 |---|---|---|
-| **PC com Windows 10 ou 11 e 16 GB de memória** | animar e renderizar. Placa de vídeo ajuda bastante | o seu |
-| **[Claude](https://claude.com/pricing) em plano pago** | é quem faz o trabalho, dentro do Claude Code. O plano grátis não abre o Claude Code | veja o preço no site |
+| **PC com Windows 10 ou 11, ou Mac, com 16 GB de memória** | animar e renderizar. No PC, placa de vídeo ajuda bastante. No Mac, prefira chip da Apple (M1 ou mais novo) | o seu |
+| **[Claude](https://claude.com/pricing) em plano pago** | a conta que o Claude Code usa. O plano grátis não abre o Claude Code | veja o preço no site |
+| **Claude Code instalado** | o programa que faz o trabalho. Sem ele nada aqui funciona. Você instala no [passo 1](#passo-1-instale-o-claude-code) | incluído no plano pago |
 | **[ElevenLabs](https://elevenlabs.io/pricing)** | a voz. Cada fala gasta crédito da sua conta | o grátis serve para testar; para **publicar com direito comercial** e clonar a sua voz, comece no Starter |
 | **[GitHub](https://github.com/signup)** | guardar os seus vídeos prontos e deixar o PC leve | grátis |
 | **Minecraft Java** | só para o nicho Minecraft: as texturas e os sons saem do seu jogo | só se for usar |
 
-Python, Git, ffmpeg e Blender são grátis, e o próprio Claude instala.
+Python, Git, ffmpeg e Blender são grátis, e o próprio Claude instala. **O Claude Code é o único que você instala com as suas mãos.**
 
 ---
 
 # Instalar, passo a passo
 
-Uma vez só. Você cria uma pasta, cola um texto e responde o que ele perguntar.
+Uma vez só, **na ordem**. Você instala o Claude Code, cria uma pasta, cola um texto e responde o que ele perguntar. Onde muda alguma coisa entre Windows e Mac, o passo mostra os dois.
 
-## Passo 1. Crie uma pasta na Área de Trabalho
-Clique com o botão direito na Área de Trabalho, **Novo**, **Pasta**. O nome é você quem escolhe: `Meus Vídeos`, por exemplo.
+## Passo 1. Instale o Claude Code
+**Não pule este passo.** O comando `claude` só existe depois que você instala. Já instalou antes? Vá direto para [Deu certo?](#deu-certo)
 
-## Passo 2. Abra o terminal dentro dela
+### No Windows
+1. Aperte a tecla **Windows**, digite `cmd` e aperte **Enter**. Abre uma janela preta. Não precisa ser como administrador.
+2. Copie a linha abaixo, cole na janela preta (botão direito cola) e aperte **Enter**:
+
+```bat
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+3. Espere terminar. Pode levar alguns minutos.
+4. **Feche a janela preta.** A janela antiga não enxerga o programa novo.
+
+### No Mac
+1. Aperte **Command + Espaço**, digite `Terminal` e aperte **Enter**.
+2. Copie a linha abaixo, cole e aperte **Enter**:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+3. Espere terminar e **feche o Terminal**.
+
+### Deu certo?
+Abra uma janela **nova** (o item 1 acima), digite isto e aperte Enter:
+
+```text
+claude --version
+```
+
+- **Apareceu um número de versão?** Está instalado. Vá para o passo 2.
+- **Apareceu erro?** Ache o seu na tabela:
+
+| O que apareceu | O que é | O que fazer |
+|---|---|---|
+| `'claude' não é reconhecido como um comando interno` ou `command not found: claude` | não está instalado, ou a janela é antiga | refaça a instalação, **feche todas as janelas** e abra uma nova |
+| o mesmo erro, já com janela nova | instalou, mas o computador não acha | abra pelo endereço completo: `"%USERPROFILE%\.local\bin\claude.exe"` no Windows ou `~/.local/bin/claude` no Mac. Abriu? Peça a ele: *"arruma o PATH para o comando claude funcionar"* |
+| `O token '&&' não é um separador de instruções válido` | você abriu o PowerShell (janela que começa com `PS`), e a linha é do `cmd` | feche e abra o `cmd`, ou cole no PowerShell: `irm https://claude.ai/install.ps1 \| iex` |
+| `'irm' não é reconhecido` | o contrário: linha do PowerShell no `cmd` | use a linha do Windows que está acima |
+
+Outro erro? Veja a [página oficial de instalação](https://code.claude.com/docs/en/setup).
+
+## Passo 2. Crie uma pasta na Área de Trabalho
+Clique com o botão direito na Área de Trabalho, **Novo**, **Pasta** (no Mac, **Nova Pasta** na Mesa). O nome é você quem escolhe: `Meus Vídeos`, por exemplo.
+
+## Passo 3. Abra o terminal dentro dela
+**No Windows**
 1. Abra a pasta.
 2. Clique na **barra de endereço**, lá em cima, onde aparece o caminho da pasta.
 3. Apague o que está escrito, digite `cmd` e aperte **Enter**.
 
 Abre uma janela preta, já dentro da sua pasta. É aí que tudo acontece.
 
-## Passo 3. Abra o Claude
-Digite e aperte Enter:
+**No Mac**
+1. Aperte **Command + Espaço**, digite `Terminal` e aperte **Enter**.
+2. Digite `cd` e um espaço. Não aperte Enter ainda.
+3. Arraste a sua pasta para dentro da janela do Terminal. O caminho dela aparece sozinho.
+4. Aperte **Enter**.
+
+## Passo 4. Abra o Claude
+Nessa janela, digite e aperte Enter:
 
 ```bat
 claude
 ```
 
-**Apareceu que `claude` não é reconhecido?** Ele ainda não está instalado. Cole a linha abaixo, espere terminar, **feche a janela preta** e repita o passo 2:
+Na primeira vez ele abre o navegador para você entrar na sua conta do Claude (a do plano pago) e pergunta se confia na pasta. Confirme.
 
-```bat
-curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
-```
+**Deu erro de `claude` não reconhecido?** O passo 1 ficou para trás: [volte nele](#passo-1-instale-o-claude-code).
 
-Na primeira vez ele abre o navegador para você entrar na sua conta e pergunta se confia na pasta. Confirme.
-
-## Passo 4. Cole este texto e deixe ele trabalhar
+## Passo 5. Cole este texto e deixe ele trabalhar
 Use o botão de copiar, no canto da caixa, e cole no Claude:
 
 ```text
@@ -133,21 +185,21 @@ Instale a skill YouTube Milionário nesta pasta e me deixe pronto para fazer o p
 Repositório: https://github.com/Simpsfy/youtube-milionario.git
 Se eu colar este texto de novo, continue de onde parou: confira o que já está pronto e não refaça nem apague nada.
 
-1. PC. Veja o Windows, a memória total e o espaço livre no disco. Menos de 16 GB de memória ou de 20 GB livres: me avise o que muda e siga.
-2. PROGRAMAS. Veja o que já existe: Git, Python 3.12, ffmpeg e Blender 4.5. Mostre uma lista curta do que falta, peça meu ok e instale pelo winget só o que falta: Git.Git, Python.Python.3.12, Gyan.FFmpeg e BlenderFoundation.Blender na versão 4.5.3. Blender 5 não serve; se eu tiver outra versão, não remova. Programa recém-instalado pode não ser achado neste terminal: use o caminho completo ou, se não der, me peça para fechar, abrir o Claude de novo nesta pasta e colar este texto outra vez.
+1. COMPUTADOR. Veja se é Windows ou Mac, a versão, a memória total e o espaço livre no disco. Menos de 16 GB de memória ou de 20 GB livres: me avise o que muda e siga.
+2. PROGRAMAS. No Mac, só prepare o acesso ao GitHub, porque o repositório é privado e os outros programas vêm no passo 5. Sem Homebrew (procure também em /opt/homebrew/bin e /usr/local/bin): me passe a linha de instalação do site brew.sh para eu colar em outra janela do Terminal, porque ela pede a senha do Mac e você não deve pedir nem usar senha; ela também traz o Git. Depois, com meu ok, rode brew install gh, me peça para rodar na outra janela, com o caminho completo do gh, gh auth login --web -h github.com -p https e entrar com a conta que tem acesso, e rode gh auth setup-git. No Windows, veja o que já existe: Git, Python 3.12, ffmpeg e Blender 4.5. Mostre uma lista curta do que falta, peça meu ok e instale pelo winget só o que falta: Git.Git, Python.Python.3.12, Gyan.FFmpeg e BlenderFoundation.Blender na versão 4.5.3. Blender 5 não serve; se eu tiver outra versão, não remova. Programa recém-instalado pode não ser achado neste terminal: use o caminho completo ou, se não der, me peça para fechar, abrir o Claude de novo nesta pasta e colar este texto outra vez.
 3. BAIXAR. Clone o repositório DENTRO desta pasta, sem criar outra: git clone <repositório> . (com o ponto no fim). Se a pasta tiver só a .claude criada por você, use git init, git remote add, git fetch e git checkout da main. Se tiver arquivos meus, pare e me pergunte. Se o projeto já estiver aqui, rode git pull. Se aparecer login do GitHub, me avise para entrar com a conta que tem acesso. Erro "Repository not found" é conta errada: me ajude a trocar, e não baixe de outro lugar.
 4. REGRAS. Leia o CLAUDE.md do projeto e siga o que está nele daqui em diante.
-5. BIBLIOTECAS. python -m pip install -r requirements.txt
-6. DE QUALQUER PASTA. Crie a junção (Junction) ~/.claude/skills/youtube-milionario apontando para esta pasta. Se já houver algo lá, me pergunte.
-7. FIM. Diga em poucas linhas o que ficou pronto e o que faltou, e me mande digitar /exit, abrir o Claude de novo nesta pasta e digitar /comecar. As chaves, a voz e o canal ficam para o /comecar.
+5. BIBLIOTECAS. No Windows: python -m pip install -r requirements.txt. No Mac: me explique o que o comum/instala_mac.sh faz (Python 3.12, ffmpeg-full e gh pelo Homebrew, Blender 4.5 do site oficial, bibliotecas em .venv e 3 linhas no ~/.zprofile), peça meu ok e rode bash comum/instala_mac.sh. Ele instala os programas e as bibliotecas, e pula o que já existe.
+6. DE QUALQUER PASTA. Crie ~/.claude/skills/youtube-milionario apontando para esta pasta: junção (Junction) no Windows, link simbólico (ln -s) no Mac. Se já houver algo lá, me pergunte.
+7. FIM. Diga em poucas linhas o que ficou pronto e o que faltou, e me mande digitar /exit, fechar a janela, abrir o Claude de novo nesta pasta e digitar /comecar. As chaves, a voz e o canal ficam para o /comecar.
 
 Não compre nada, não assine plano e não gere voz durante a instalação.
 ```
 
-Ele pede permissão antes de instalar cada coisa. Leia e aprove. O Windows também pode perguntar se deixa o programa fazer alterações.
+Ele pede permissão antes de instalar cada coisa. Leia e aprove. O Windows também pode perguntar se deixa o programa fazer alterações. No Mac, a primeira instalação demora mais, e o Homebrew pede a senha do computador: digite **só no Terminal**, nunca no chat. Ela não aparece enquanto você digita.
 
-## Passo 5. Digite `/comecar`
-Digite `/exit`, abra o Claude de novo com `claude` e mande:
+## Passo 6. Digite `/comecar`
+Digite `/exit`, feche a janela, repita o passo 3, abra o Claude com `claude` e mande:
 
 ```text
 /comecar
@@ -164,7 +216,7 @@ Digite `/exit`, abra o Claude de novo com `claude` e mande:
 | **O canal** | nome e link. Não tem canal? Ele cria um com você |
 | **O protagonista** | quem aparece nos vídeos: skin, boneco ou apresentador |
 
-**Terminou, é só pedir o primeiro vídeo.** Daqui em diante é sempre igual: abrir a pasta, `cmd`, `claude`.
+**Terminou, é só pedir o primeiro vídeo.** Daqui em diante é sempre igual: abrir o terminal na pasta (passo 3) e digitar `claude`.
 
 ### Como gravar o áudio para clonar a voz
 - **De 1 a 2 minutos**, só você falando, em lugar silencioso e sem música.
@@ -191,7 +243,9 @@ Um short de animação gera perto de **4 GB** de quadros. Dez shorts, e o PC ped
 <details>
 <summary><b>Prefiro instalar à mão</b></summary>
 
-<br>No Prompt de Comando, uma linha por vez:
+<br>O Claude Code do [passo 1](#passo-1-instale-o-claude-code) também é preciso aqui.
+
+**No Windows**, no Prompt de Comando, uma linha por vez:
 
 ```bat
 winget install Git.Git
@@ -209,6 +263,30 @@ python comum/conferir.py
 claude
 ```
 
+**No Mac**, instale o [Homebrew](https://brew.sh), abra o Terminal **na sua pasta vazia** e cole uma linha por vez. O `gh` abre o navegador para você entrar com a conta do GitHub que tem acesso:
+
+```bash
+export PATH="/opt/homebrew/bin:$PATH"
+brew install gh
+gh auth login --web -h github.com -p https
+gh auth setup-git
+git clone https://github.com/Simpsfy/youtube-milionario.git .
+bash comum/instala_mac.sh
+```
+
+Ele instala Python 3.12, ffmpeg-full, gh, Blender 4.5 e as bibliotecas, e pula o que já existe. Não troque pelo `brew install blender` (vem o 5, que não serve) nem pelo `brew install ffmpeg` (vem sem um filtro que a skill usa). Feche o Terminal, abra de novo na pasta e rode:
+
+```bash
+python comum/conferir.py
+claude
+```
+
+### O que muda no Mac
+- A legenda sai em **Arial Black**, porque a Segoe UI Black é só do Windows. O tamanho é ajustado para ocupar a mesma linha.
+- O render usa **um processo por vez**, porque o Mac divide a memória com o vídeo. Tem memória sobrando? Suba `processos` na `FICHA-PC.md`.
+- O suporte a Mac é novo. Deu erro? Rode `python comum/conferir.py` e mande o resultado no canal de suporte.
+
+### Nos dois
 O `conferir.py` diz o que falta e como resolver, sem mostrar nenhuma chave e sem gastar crédito. Depois, digite `/comecar`.
 
 </details>
@@ -399,7 +477,7 @@ Vários vídeos pedidos de uma vez? Eles entram numa fila. **O segundo só rende
 
 Quer ver como está agora? `python comum/pc.py`. Quer o PC mais livre? Troque `processos` para 1 na `FICHA-PC.md`. O render caiu, faltou luz, você fechou sem querer? Peça para continuar: ela segue do quadro em que parou.
 
-Com o **banco** ligado ([passo 5](#para-que-serve-a-chave-do-github)), os quadros de cada vídeo sobem para o seu GitHub, já juntos num arquivo perto de 80 vezes menor. No PC ficam o vídeo final, os textos e uma folha com o vídeo inteiro em miniatura, que ela consulta para aprender.
+Com o **banco** ligado ([passo 6](#para-que-serve-a-chave-do-github)), os quadros de cada vídeo sobem para o seu GitHub, já juntos num arquivo perto de 80 vezes menor. No PC ficam o vídeo final, os textos e uma folha com o vídeo inteiro em miniatura, que ela consulta para aprender.
 
 - Quer que ela libere espaço sozinha? Diga *"pode limpar o PC sozinha"*. Ela só apaga o que **conferiu** que está guardado.
 - Trocou de PC? Instale, cole a chave e rode `python comum/banco.py restaurar`: fichas, lições, temas e roteiros voltam.
@@ -429,7 +507,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 | `/comandos` | ver todos os comandos e o que cada um faz |
 | `/criarcanal` | criar um canal do zero |
 | `/definircanal` | cadastrar um canal que já existe |
-| `/video-minecraft` · `/video-roblox` · `/video-curiosidades` | fazer o vídeo completo |
+| `/video-minecraft` · `/video-roblox` · `/video-curiosidades` · `/video-batuque` | fazer o vídeo completo |
 | `/previewver` | listar os vídeos sendo feitos e ver a prévia. `/previewver 2` abre o segundo |
 | `/pendente` | ver os vídeos prontos para aprovar e o que ainda está sendo feito |
 | `/miniatura-minecraft` · `/miniatura-roblox` · `/miniatura-curiosidades` | fazer as três miniaturas |
@@ -440,7 +518,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 ## Problemas na instalação e no uso
 | Sinal | O que fazer |
 |---|---|
-| `claude` não é reconhecido | instale pelo [passo 3](#passo-3-abra-o-claude), feche a janela e abra de novo |
+| `claude` não é reconhecido | o Claude Code não está instalado. Faça o [passo 1](#passo-1-instale-o-claude-code), feche a janela e abra de novo |
 | `python` ou `git` não é reconhecido | feche e abra o terminal. Continua? Peça: *"confere a instalação e resolve"* |
 | `Repository not found` | o navegador entrou com outra conta do GitHub. Entre com a que tem acesso |
 | os comandos com `/` não aparecem | o Claude foi aberto em outra pasta, ou não foi reaberto depois de instalar |
@@ -454,7 +532,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 ## Segurança
 - Chaves só no `.env`, que nunca sobe para o GitHub.
 - Fichas e vídeos ficam no seu PC, e no **seu** repositório privado se você ligar o banco.
-- A chave do GitHub do passo 5 só abre o repositório do banco. Vazou? [Apague aqui](https://github.com/settings/personal-access-tokens) e crie outra.
+- A chave do GitHub do passo 6 só abre o repositório do banco. Vazou? [Apague aqui](https://github.com/settings/personal-access-tokens) e crie outra.
 - Use a sua voz, uma da biblioteca do serviço ou a de quem autorizou.
 
 ## Direitos
@@ -464,7 +542,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 - Nenhuma ferramenta garante views nem monetização. Esta entrega um vídeo bem feito e aprende com os seus números. O resto é constância.
 
 ## Melhore a skill com a gente
-Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude manda sozinho para o projeto: a sua melhoria vira um pull request com o seu usuário do GitHub, e ele avisa com o link. **Aprovada, chega para todos os alunos na próxima atualização.**
+Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude manda sozinho para o projeto: a sua melhoria vira um pull request com o seu usuário do GitHub, e ele avisa com o link. **Aprovada, chega sozinha para todos os alunos.**
 
 - Vão só os arquivos da melhoria, e quem tem acesso à skill consegue ver.
 - Ficha, canal, vídeo, voz e chave nunca vão: o envio é barrado se algo assim aparecer.
@@ -472,7 +550,11 @@ Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude manda 
 - Quer mandar por conta própria? `/contribuir`.
 
 ## Atualizar
-Dentro da pasta, peça ao Claude *"atualiza a skill"*, ou rode `git pull`. Seus canais, chaves e vídeos continuam no seu PC. Quem já usava a versão antiga: no primeiro comando, os vídeos são separados sozinhos em `shorts` e `vídeo-longo`. Se aparecer *"feche o que está aberto"*, feche a pasta ou o vídeo e peça de novo.
+**Você não precisa fazer nada.** Toda vez que o Claude abre na pasta, a skill procura versão nova, instala e conta em uma linha o que chegou. Seus canais, chaves e vídeos ficam fora da atualização e não são tocados. Mudou algum arquivo da skill? Ela junta a sua mudança com a nova e guarda uma cópia da sua; se as duas mexerem no mesmo ponto, ela para e o Claude resolve com você.
+
+**Baixou a skill antes de 27/12/2026?** Peça uma última vez: *"atualiza a skill"*. Dali em diante é sozinho.
+
+Quer na hora? Peça *"atualiza a skill agora"*. Na primeira vez que abrir a pasta, o Claude pergunta se você confia nela: confirme, senão a atualização automática não roda. Quem já usava a versão antiga: no primeiro comando, os vídeos são separados sozinhos em `shorts` e `vídeo-longo`. Se aparecer *"feche o que está aberto"*, feche a pasta ou o vídeo e peça de novo.
 
 ---
 
