@@ -160,6 +160,7 @@ Digite `/exit`, abra o Claude de novo com `claude` e mande:
 | **A chave da voz** | a chave do [ElevenLabs](https://elevenlabs.io/app/developers/api-keys), colada no chat. Libere **Text to Speech** e **Voices** ao criar |
 | **A sua voz** | um áudio seu, arrastado para a janela. Ele clona. Não quer? Ele usa uma voz pronta |
 | **A chave do GitHub** (recomendado) | a chave, colada no chat. Dá para pular e fazer depois com `/banco` |
+| **Entrar no GitHub** | um clique no navegador. É por essa conta que as suas melhorias vão para o projeto |
 | **O canal** | nome e link. Não tem canal? Ele cria um com você |
 | **O protagonista** | quem aparece nos vídeos: skin, boneco ou apresentador |
 
@@ -463,10 +464,11 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 - Nenhuma ferramenta garante views nem monetização. Esta entrega um vídeo bem feito e aprende com os seus números. O resto é constância.
 
 ## Melhore a skill com a gente
-Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude oferece mandar para o projeto. Você diz sim, e a sua melhoria vira um pull request com o seu usuário do GitHub. **Aprovada, chega para todos os alunos na próxima atualização.**
+Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude manda sozinho para o projeto: a sua melhoria vira um pull request com o seu usuário do GitHub, e ele avisa com o link. **Aprovada, chega para todos os alunos na próxima atualização.**
 
-- Só vai com o seu ok, e só os arquivos da melhoria. Quem tem acesso à skill consegue ver o envio.
+- **Ao comprar, você concorda com esse envio.** Vão só os arquivos da melhoria, e quem tem acesso à skill consegue ver.
 - Ficha, canal, vídeo, voz e chave nunca vão: o envio é barrado se algo assim aparecer.
+- Não quer que algo vá? Avise o Claude antes. Já foi? Peça para ele fechar o envio.
 - Quer mandar por conta própria? `/contribuir`.
 
 ## Atualizar
