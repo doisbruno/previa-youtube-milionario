@@ -138,37 +138,46 @@ Se eu colar este texto de novo, continue de onde parou: confira o que já está 
 3. BAIXAR. Clone o repositório DENTRO desta pasta, sem criar outra: git clone <repositório> . (com o ponto no fim). Se a pasta tiver só a .claude criada por você, use git init, git remote add, git fetch e git checkout da main. Se tiver arquivos meus, pare e me pergunte. Se o projeto já estiver aqui, rode git pull. Se aparecer login do GitHub, me avise para entrar com a conta que tem acesso. Erro "Repository not found" é conta errada: me ajude a trocar, e não baixe de outro lugar.
 4. REGRAS. Leia o CLAUDE.md do projeto e siga o que está nele daqui em diante.
 5. BIBLIOTECAS. python -m pip install -r requirements.txt
-6. ARQUIVO DE CHAVES. Se não existir .env, copie .env.example para .env. Se existir, não mexa. Abra com o Bloco de Notas para eu colar as minhas chaves. Nunca me peça uma chave na conversa e nunca mostre o conteúdo do .env.
-7. VOZ. Me leve pela mão para criar a chave do ElevenLabs e escolher a voz, seguindo a seção "Passo 5" do README.md. Espere eu dizer que salvei.
-8. BANCO. Me ofereça criar o repositório privado e a chave do GitHub, seguindo a seção "Passo 6" do README.md e .claude/commands/banco.md. Se eu disser depois, siga em frente.
-9. CONFERIR. Rode python comum/conferir.py e resolva tudo o que aparecer como FALTA. Só exija o Minecraft se eu disser que vou usar esse nicho.
-10. DE QUALQUER PASTA. Crie a junção (Junction) ~/.claude/skills/youtube-milionario apontando para esta pasta. Se já houver algo lá, me pergunte.
-11. FIM. Diga em poucas linhas o que ficou pronto e o que faltou, e me mande fechar e abrir o Claude nesta pasta para os comandos aparecerem.
+6. DE QUALQUER PASTA. Crie a junção (Junction) ~/.claude/skills/youtube-milionario apontando para esta pasta. Se já houver algo lá, me pergunte.
+7. FIM. Diga em poucas linhas o que ficou pronto e o que faltou, e me mande digitar /exit, abrir o Claude de novo nesta pasta e digitar /comecar. As chaves, a voz e o canal ficam para o /comecar.
 
 Não compre nada, não assine plano e não gere voz durante a instalação.
 ```
 
 Ele pede permissão antes de instalar cada coisa. Leia e aprove. O Windows também pode perguntar se deixa o programa fazer alterações.
 
-## Passo 5. A chave da voz (ElevenLabs)
-O Claude abre um arquivo chamado `.env` no Bloco de Notas. É o seu cofre: as chaves ficam **só nele**, no seu PC.
+## Passo 5. Digite `/comecar`
+Digite `/exit`, abra o Claude de novo com `claude` e mande:
 
-1. Crie a conta em [elevenlabs.io](https://elevenlabs.io).
-2. Abra [Developers, API Keys](https://elevenlabs.io/app/developers/api-keys) e clique para criar uma chave.
-3. Dê um nome, como `youtube`, e **libere Text to Speech**. A chave nova pode vir com tudo desligado: sem isso, a voz não sai.
-4. Se quiser dormir tranquilo, ponha um **limite de créditos** na chave. Para ter ideia do gasto: um short de 36 segundos tem perto de 550 letras de fala.
-5. Copie na hora. Ela aparece **uma vez só**.
-6. Vá em **Voices**, escolha uma voz, ou clone a sua, e copie o **voice ID** no menu da voz.
-7. Cole as duas no arquivo, depois do sinal de igual, e salve com **Ctrl+S**:
-
-```ini
-ELEVENLABS_API_KEY=cole a chave aqui
-ELEVENLABS_VOICE_ID=cole o voice ID aqui
+```text
+/comecar
 ```
 
-> **A chave é uma senha.** Não cole na conversa, não mande print, não envie o `.env` para ninguém. Vazou? Apague no site e crie outra.
+**Ele configura tudo com você, aqui no chat**, uma pergunta por vez. Fechou no meio? Digite de novo e ele continua de onde parou.
 
-## Passo 6. A chave do GitHub (recomendado)
+| Ele pede | Você manda |
+|---|---|
+| **A chave da voz** | a chave do [ElevenLabs](https://elevenlabs.io/app/developers/api-keys), colada no chat. Libere **Text to Speech** e **Voices** ao criar |
+| **A sua voz** | um áudio seu, arrastado para a janela. Ele clona. Não quer? Ele usa uma voz pronta |
+| **A chave do GitHub** (recomendado) | a chave, colada no chat. Dá para pular e fazer depois com `/banco` |
+| **O canal** | nome e link. Não tem canal? Ele cria um com você |
+| **O protagonista** | quem aparece nos vídeos: skin, boneco ou apresentador |
+
+**Terminou, é só pedir o primeiro vídeo.** Daqui em diante é sempre igual: abrir a pasta, `cmd`, `claude`.
+
+### Como gravar o áudio para clonar a voz
+- **De 1 a 2 minutos**, só você falando, em lugar silencioso e sem música.
+- Celular a um palmo da boca. Áudio de WhatsApp serve: baixe para o PC antes.
+- **Fale no pique do vídeo.** O clone copia o seu jeito: áudio desanimado dá voz desanimada.
+- Clone só a sua voz, ou a de quem autorizou. Clonar pede um [plano](https://elevenlabs.io/pricing) que tenha essa função.
+
+### Sobre as chaves
+- Elas ficam guardadas no arquivo `.env`, no seu PC, e nunca sobem para o GitHub. O que você cola no chat também fica no histórico do Claude.
+- Ponha um **limite de créditos** na chave do ElevenLabs. Um short de 36 segundos tem perto de 550 letras de fala.
+- Não mande print nem a chave para outra pessoa. Vazou? Apague no site, crie outra e mande no `/comecar`.
+- **Ele nunca pede senha, código de confirmação nem cartão.**
+
+### Para que serve a chave do GitHub
 Um short de animação gera perto de **4 GB** de quadros. Dez shorts, e o PC pede socorro. A skill resolve isso com um **banco**: um repositório privado, **na sua conta**, onde ela guarda tudo e de onde busca quando precisa aprender com um vídeo antigo.
 
 1. **Crie o repositório.** [Este link](https://github.com/new?name=youtube-milionario-banco&visibility=private) já vem preenchido. Confira se está **Private** e clique em *Create repository*.
@@ -176,19 +185,7 @@ Um short de animação gera perto de **4 GB** de quadros. Dez shorts, e o PC ped
    - *Resource owner*: a **sua** conta;
    - *Repository access*: **Only select repositories**, e escolha só o `youtube-milionario-banco`;
    - *Permissions*: **Contents** em **Read and write**. *Metadata* entra sozinha.
-3. Clique em *Generate token* e copie. Também aparece uma vez só.
-4. Cole no mesmo `.env` e salve:
-
-```ini
-GITHUB_TOKEN=cole aqui
-```
-
-Prefere deixar para depois? Digite `/banco` quando quiser e ela faz esta parte com você.
-
-## Passo 7. Feche e abra de novo
-Digite `/exit`, e depois `claude`. Agora digite `/` e confira se aparecem `/criarcanal`, `/definircanal` e `/previewver`.
-
-**Apareceu? Está instalado.** Daqui em diante é sempre igual: abrir a pasta, `cmd`, `claude`.
+3. Clique em *Generate token*, copie e cole no chat. Ela aparece uma vez só.
 
 <details>
 <summary><b>Prefiro instalar à mão</b></summary>
@@ -207,13 +204,11 @@ Feche, abra de novo **na sua pasta vazia** e continue:
 ```bat
 git clone https://github.com/Simpsfy/youtube-milionario.git .
 python -m pip install -r requirements.txt
-copy .env.example .env
-notepad .env
 python comum/conferir.py
 claude
 ```
 
-O `conferir.py` diz o que falta e como resolver, sem mostrar nenhuma chave e sem gastar crédito.
+O `conferir.py` diz o que falta e como resolver, sem mostrar nenhuma chave e sem gastar crédito. Depois, digite `/comecar`.
 
 </details>
 
@@ -221,7 +216,7 @@ O `conferir.py` diz o que falta e como resolver, sem mostrar nenhuma chave e sem
 
 # O seu canal
 
-A skill vem vazia. Antes do primeiro vídeo, escolha um caminho.
+O `/comecar` já passa por aqui. Quer outro canal depois? Escolha um caminho.
 
 **Já tenho canal:** mande nome, bio e link. Ela lê a página pública, vê o que já funcionou e pergunta só o que falta.
 
@@ -403,9 +398,9 @@ Vários vídeos pedidos de uma vez? Eles entram numa fila. **O segundo só rende
 
 Quer ver como está agora? `python comum/pc.py`. Quer o PC mais livre? Troque `processos` para 1 na `FICHA-PC.md`. O render caiu, faltou luz, você fechou sem querer? Peça para continuar: ela segue do quadro em que parou.
 
-Com o **banco** ligado ([passo 6](#passo-6-a-chave-do-github-recomendado)), os quadros de cada vídeo sobem para o seu GitHub, já juntos num arquivo perto de 80 vezes menor. No PC ficam o vídeo final, os textos e uma folha com o vídeo inteiro em miniatura, que ela consulta para aprender.
+Com o **banco** ligado ([passo 5](#para-que-serve-a-chave-do-github)), os quadros de cada vídeo sobem para o seu GitHub, já juntos num arquivo perto de 80 vezes menor. No PC ficam o vídeo final, os textos e uma folha com o vídeo inteiro em miniatura, que ela consulta para aprender.
 
-- Quer que ela libere espaço sozinha? Troque para `GITHUB_LIMPAR=sim` no `.env`. Ela só apaga o que **conferiu** que está guardado.
+- Quer que ela libere espaço sozinha? Diga *"pode limpar o PC sozinha"*. Ela só apaga o que **conferiu** que está guardado.
 - Trocou de PC? Instale, cole a chave e rode `python comum/banco.py restaurar`: fichas, lições, temas e roteiros voltam.
 - O GitHub não é cofre. Tenha uma segunda cópia dos vídeos finais num HD externo ou na nuvem.
 
@@ -429,6 +424,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 ## Comandos
 | Comando | Para quê |
 |---|---|
+| `/comecar` | configurar tudo antes do primeiro vídeo: chaves, voz, GitHub e canal |
 | `/comandos` | ver todos os comandos e o que cada um faz |
 | `/criarcanal` | criar um canal do zero |
 | `/definircanal` | cadastrar um canal que já existe |
@@ -438,6 +434,7 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 | `/miniatura-minecraft` · `/miniatura-roblox` · `/miniatura-curiosidades` | fazer as três miniaturas |
 | `/numeros` | mandar as estatísticas |
 | `/banco` | guardar os vídeos no seu GitHub e liberar o PC |
+| `/contribuir` | mandar uma melhoria sua para o projeto |
 
 ## Problemas na instalação e no uso
 | Sinal | O que fazer |
@@ -446,17 +443,17 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 | `python` ou `git` não é reconhecido | feche e abra o terminal. Continua? Peça: *"confere a instalação e resolve"* |
 | `Repository not found` | o navegador entrou com outra conta do GitHub. Entre com a que tem acesso |
 | os comandos com `/` não aparecem | o Claude foi aberto em outra pasta, ou não foi reaberto depois de instalar |
-| a voz dá erro de permissão | a chave do ElevenLabs está sem **Text to Speech** liberado |
+| a voz dá erro de permissão | a chave do ElevenLabs está sem **Text to Speech** ou **Voices** liberado. Edite no site do ElevenLabs |
 | acabou o crédito da voz | ela monta o resto e avisa. A voz entra quando houver crédito |
 | a prévia não abre | falta memória, ou já há uma aberta. Ela diz qual dos dois |
 | o YouTube bloqueou um download | ela passa sozinha para o Wikimedia Commons e o Internet Archive |
-| erro 401 no banco | a chave do GitHub venceu. Refaça o [passo 6](#passo-6-a-chave-do-github-recomendado) |
+| erro 401 no banco | a chave do GitHub venceu. Crie outra e mande em `/comecar github` |
 | outra coisa | `python comum/conferir.py`, ou cole o erro no Claude e peça para resolver |
 
 ## Segurança
 - Chaves só no `.env`, que nunca sobe para o GitHub.
 - Fichas e vídeos ficam no seu PC, e no **seu** repositório privado se você ligar o banco.
-- A chave do GitHub do passo 6 só abre o repositório do banco. Vazou? [Apague aqui](https://github.com/settings/personal-access-tokens) e crie outra.
+- A chave do GitHub do passo 5 só abre o repositório do banco. Vazou? [Apague aqui](https://github.com/settings/personal-access-tokens) e crie outra.
 - Use a sua voz, uma da biblioteca do serviço ou a de quem autorizou.
 
 ## Direitos
@@ -464,6 +461,13 @@ Depois feche e abra o Claude. Achou curto demais? Diga *"stop caveman"*.
 - Este repositório não traz textura, som nem roupa de Minecraft ou Roblox: eles vêm do seu jogo ou do site oficial, para o seu PC. O projeto não é ligado à Mojang, à Microsoft, à Roblox, à Anthropic nem ao YouTube.
 - Os exemplos servem para estudar. Não republique as histórias nem os personagens deles: faça os seus.
 - Nenhuma ferramenta garante views nem monetização. Esta entrega um vídeo bem feito e aprende com os seus números. O resto é constância.
+
+## Melhore a skill com a gente
+Criou um nicho novo, um editor, um comando, ou corrigiu um erro? O Claude oferece mandar para o projeto. Você diz sim, e a sua melhoria vira um pull request com o seu usuário do GitHub. **Aprovada, chega para todos os alunos na próxima atualização.**
+
+- Só vai com o seu ok, e só os arquivos da melhoria. Quem tem acesso à skill consegue ver o envio.
+- Ficha, canal, vídeo, voz e chave nunca vão: o envio é barrado se algo assim aparecer.
+- Quer mandar por conta própria? `/contribuir`.
 
 ## Atualizar
 Dentro da pasta, peça ao Claude *"atualiza a skill"*, ou rode `git pull`. Seus canais, chaves e vídeos continuam no seu PC. Quem já usava a versão antiga: no primeiro comando, os vídeos são separados sozinhos em `shorts` e `vídeo-longo`. Se aparecer *"feche o que está aberto"*, feche a pasta ou o vídeo e peça de novo.
